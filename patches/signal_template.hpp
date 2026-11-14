@@ -216,8 +216,6 @@ namespace boost
         }
         template <typename T>
         void disconnect(const T &slot)
-      template <typename T>
-      void erase_slot(const T &slot)       {         (*_pimpl).disconnect(slot);       }
         {
           typedef mpl::bool_<(is_convertible<T, group_type>::value)> is_group;
           do_disconnect(slot, is_group());
@@ -689,6 +687,11 @@ namespace boost
       }
       template <typename T>
       void disconnect(const T &slot)
+      {
+        (*_pimpl).disconnect(slot);
+      }
+      template <typename T>
+      void erase_slot(const T &slot)
       {
         (*_pimpl).disconnect(slot);
       }
